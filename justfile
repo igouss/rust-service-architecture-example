@@ -25,7 +25,7 @@ layout:
           | ($path | split("/")) as $parts
           | .name as $name
           | (.metadata["hex-arch"].role // "none") as $role
-          | ({"domain": ["domain"], "ports": ["port-and-adapter"], "app": ["usecase"]}[$parts[2] // ""] // ["driving-adapter", "driven-adapter"]) as $roles
+          | ({"domain": ["domain"], "ports": ["port"], "app": ["usecase"]}[$parts[2] // ""] // ["driving-adapter", "driven-adapter"]) as $roles
           | if ($name == "utils" or $name == "common" or ($parts | index("utils")) != null or ($parts | index("common")) != null) then "\($path): no utils or common crate"
             elif $parts[0] != "features" then empty
             elif ($parts | length) != 4 then "\($path): a feature crate is features/<feature>/<directory>/Cargo.toml"
